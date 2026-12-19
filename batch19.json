@@ -1,21 +1,192 @@
 [
-{"tema":"flat vector red lanterns gold coins lunar new year skyline","teks":"","keluarga":"lampion-imlek","warna":"merah","resolusi":"1080p","fps":30,"durasi":8,"seed":221},
-{"tema":"flat vector crescent moon brass lanterns mosque dome dusk","teks":"","keluarga":"ketupat-lebaran","warna":"emas","resolusi":"1080p","fps":30,"durasi":8,"seed":222},
-{"tema":"flat vector gold fireworks city skyline confetti","teks":"","keluarga":"kembang-api","warna":"emas","resolusi":"1080p","fps":30,"durasi":8,"seed":223},
-{"tema":"flat vector flash sale promo burst copy space","teks":"FLASH SALE","keluarga":"teks-kinetik","warna":"coral","resolusi":"1080p","fps":30,"durasi":8,"seed":224},
-{"tema":"flat vector welcome intro soft shapes copy space","teks":"WELCOME","keluarga":"teks-kinetik","warna":"teal","resolusi":"1080p","fps":30,"durasi":8,"seed":225},
-{"tema":"flat vector electric vehicle charging rings interface","teks":"","keluarga":"cincin-teknologi","warna":"mint","resolusi":"1080p","fps":30,"durasi":8,"seed":226},
-{"tema":"flat vector cryptocurrency blockchain rings interface","teks":"","keluarga":"cincin-teknologi","warna":"amber","resolusi":"1080p","fps":30,"durasi":8,"seed":227},
-{"tema":"flat vector 5g network signal rings city","teks":"","keluarga":"cincin-teknologi","warna":"biru","resolusi":"1080p","fps":30,"durasi":8,"seed":228},
-{"tema":"flat vector karaoke singing audio waveform stage","teks":"","keluarga":"gelombang-audio","warna":"pink","resolusi":"1080p","fps":30,"durasi":8,"seed":229},
-{"tema":"flat vector nature sounds relaxation audio waveform leaves","teks":"","keluarga":"gelombang-audio","warna":"hijau","resolusi":"1080p","fps":30,"durasi":8,"seed":230},
-{"tema":"flat vector online course webinar audio visualizer","teks":"","keluarga":"gelombang-audio","warna":"oranye","resolusi":"1080p","fps":30,"durasi":8,"seed":231},
-{"tema":"flat vector data breach alert code rain shield","teks":"","keluarga":"hujan-kode","warna":"hijau","resolusi":"1080p","fps":30,"durasi":8,"seed":232},
-{"tema":"flat vector stock market trading data rain chart","teks":"","keluarga":"hujan-kode","warna":"biru","resolusi":"1080p","fps":30,"durasi":8,"seed":233},
-{"tema":"flat vector lavender aromatherapy bubbles wellness spa","teks":"","keluarga":"gelembung","warna":"ungu","resolusi":"1080p","fps":30,"durasi":8,"seed":234},
-{"tema":"flat vector aquarium tropical fish bubbles coral","teks":"","keluarga":"gelembung","warna":"laut","resolusi":"1080p","fps":30,"durasi":8,"seed":235},
-{"tema":"flat vector product launch countdown hud stage","teks":"","keluarga":"countdown-hud","warna":"neon","resolusi":"1080p","fps":30,"durasi":8,"seed":236},
-{"tema":"flat vector flash sale countdown timer promo","teks":"","keluarga":"countdown-hud","warna":"pink","resolusi":"1080p","fps":30,"durasi":8,"seed":237},
-{"tema":"flat vector cherry blossom petals spring branch","teks":"","keluarga":"sakura","warna":"pink","resolusi":"1080p","fps":30,"durasi":8,"seed":238},
-{"tema":"flat vector game start arcade kinetic title","teks":"GAME START","keluarga":"teks-kinetik","warna":"neon","resolusi":"1080p","fps":30,"durasi":8,"seed":239}
+ {
+  "tema": "flat vector red lanterns and gold coins over a lunar new year street skyline, deep red and gold palette, sparse composition, wide empty center copy space, gentle slow floating motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "lampion-imlek",
+  "warna": "merah",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 221
+ },
+ {
+  "tema": "flat vector crescent moon and hanging brass lanterns over a mosque dome skyline at dusk, pastel cream and coral palette, centered composition with copy space above, slow floating motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "ketupat-lebaran",
+  "warna": "emas",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 222
+ },
+ {
+  "tema": "flat vector gold fireworks bursting over a city skyline silhouette with confetti falling, deep teal and gold palette, sparse composition, wide empty center copy space, gentle slow motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "kembang-api",
+  "warna": "emas",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 223
+ },
+ {
+  "tema": "flat vector shopping bags and price tags bursting from a promo sunburst, coral and cream palette, centered composition with copy space in middle, energetic pop motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "teks-kinetik",
+  "warna": "coral",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 224
+ },
+ {
+  "tema": "flat vector open door with soft shapes and plants welcoming entrance, teal and cream palette, sparse composition, wide empty center copy space, gentle slow motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "teks-kinetik",
+  "warna": "teal",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 225
+ },
+ {
+  "tema": "flat vector electric car charging plug with glowing rings at a charging station, mint and deep navy palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "cincin-teknologi",
+  "warna": "mint",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 226
+ },
+ {
+  "tema": "flat vector cryptocurrency coins connected by blockchain rings and nodes, amber and charcoal palette, sparse composition, wide empty center copy space, slow rotating motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "cincin-teknologi",
+  "warna": "amber",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 227
+ },
+ {
+  "tema": "flat vector 5g signal tower with radiating rings over a smart city skyline, blue and white palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "cincin-teknologi",
+  "warna": "biru",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 228
+ },
+ {
+  "tema": "flat vector karaoke microphone with audio waveform bars on a stage, pink and indigo palette, sparse composition, wide empty center copy space, rhythmic bouncing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "gelombang-audio",
+  "warna": "pink",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 229
+ },
+ {
+  "tema": "flat vector leaves and sound waves flowing over a calm forest clearing, sage green and cream palette, centered composition with copy space above, gentle slow motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "gelombang-audio",
+  "warna": "hijau",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 230
+ },
+ {
+  "tema": "flat vector laptop with online course play button and audio visualizer bars, orange and navy palette, sparse composition, wide empty center copy space, rhythmic bouncing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "gelombang-audio",
+  "warna": "oranye",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 231
+ },
+ {
+  "tema": "flat vector shield with falling code rain and warning triangles, green and black palette, centered composition with copy space above, fast falling motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "hujan-kode",
+  "warna": "hijau",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 232
+ },
+ {
+  "tema": "flat vector stock market candlestick chart with falling data rain, blue and cyan palette, sparse composition, wide empty center copy space, fast falling motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "hujan-kode",
+  "warna": "biru",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 233
+ },
+ {
+  "tema": "flat vector lavender flowers with rising bubbles in a spa scene, lavender and cream palette, centered composition with copy space above, slow rising motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "gelembung",
+  "warna": "ungu",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 234
+ },
+ {
+  "tema": "flat vector tropical fish and coral reef with rising bubbles, ocean blue and coral palette, sparse composition, wide empty center copy space, slow swimming motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "gelembung",
+  "warna": "laut",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 235
+ },
+ {
+  "tema": "flat vector product box on a launch stage with countdown rings, neon purple and black palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "countdown-hud",
+  "warna": "neon",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 236
+ },
+ {
+  "tema": "flat vector hourglass with shopping tags and countdown rings, pink and purple palette, sparse composition, wide empty center copy space, slow pulsing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "countdown-hud",
+  "warna": "pink",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 237
+ },
+ {
+  "tema": "flat vector cherry blossom branch with falling petals over a spring garden, pink and sky blue palette, centered composition with copy space above, gentle falling motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "sakura",
+  "warna": "pink",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 238
+ },
+ {
+  "tema": "flat vector arcade joystick and game controller with neon shapes, neon green and magenta palette, sparse composition, wide empty center copy space, energetic bouncing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "teks-kinetik",
+  "warna": "neon",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 239
+ }
 ]
