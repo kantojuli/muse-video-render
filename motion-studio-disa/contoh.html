@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- {"filename_base":"countdown-hud-neon-10-detik","title":"Countdown HUD Neon Futuristik dengan Partikel Cahaya","description":"Animasi hitung mundur HUD neon futuristik: angka besar di tengah lingkaran cincin berputar, partikel cahaya melayang, dan latar gelap bergradasi. Cocok untuk intro, pembuka acara, dan latar video teknologi hingga 4K 60 fps.","keywords":["countdown","hitung mundur","hud","neon","futuristik","partikel","cahaya","lingkaran","timer","teknologi","sci-fi","antarmuka","digital","glow","cincin","angka","intro","pembuka","acara","presentasi","latar video","background","motion graphics","animasi","efek visual","desain gerak","cyber","energi","biru","ungu","gelap","render 4k","60 fps","looping","stok video","microstock","template video","overlay","transisi","media sosial","youtube","promosi","iklan","layar","seni digital"],"category":"Motion Graphics"} -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Countdown HUD Neon Futuristik dengan Partikel Cahaya</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#04060f;}
+  #panggung{position:fixed;inset:0;}
+  canvas{display:block;width:100%;height:100%;}
+</style>
+</head>
+<body>
+<div id="panggung"><canvas id="kanvas"></canvas></div>
+<script>
+// Contoh bawaan Motion Studio Disa — countdown HUD neon (kode buatan sendiri).
+(function(){
+  var kanvas = document.getElementById('kanvas');
+  var ctx = kanvas.getContext('2d');
+  var DURASI = 10; // detik hitung mundur
+  var partikel = [];
+  for (var i = 0; i < 140; i++) {
+    partikel.push({x: Math.random(), y: Math.random(),
+                   r: 0.6 + Math.random() * 2.2,
+                   v: 0.008 + Math.random() * 0.03,
+                   fase: Math.random() * Math.PI * 2});
+  }
+  function ukuran(){
+    kanvas.width = window.innerWidth; kanvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', ukuran); ukuran();
+
+  function gambar(tMs){
+    var t = tMs / 1000;
+    var W = kanvas.width, H = kanvas.height;
+    var cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.34;
+    // latar gradasi gelap
+    var g = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, Math.max(W, H) * 0.75);
+    g.addColorStop(0, '#0a1230'); g.addColorStop(0.55, '#060a1e'); g.addColorStop(1, '#02030a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // partikel cahaya melayang naik
+    for (var i = 0; i < partikel.length; i++) {
+      var p = partikel[i];
+      var y = ((p.y - t * p.v) % 1 + 1) % 1;
+      var x = p.x + Math.sin(t * 0.7 + p.fase) * 0.006;
+      var alfa = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2 + p.fase));
+      ctx.beginPath();
+      ctx.arc(x * W, y * H, p.r * (H / 1080 + 0.4), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(90,220,255,' + alfa.toFixed(3) + ')';
+      ctx.shadowColor = '#37c8ff'; ctx.shadowBlur = 12;
+      ctx.fill(); ctx.shadowBlur = 0;
+    }
+    var sisa = Math.max(0, DURASI - t);
+    var angka = Math.ceil(sisa);
+    var pecahan = sisa - Math.floor(sisa);           // 1 -> 0 tiap detik
+    var denyut = 1 + 0.05 * Math.pow(pecahan, 3);    // membesar di awal detik
+    // cincin luar berputar (segmen putus-putus)
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * 0.35);
+    ctx.beginPath(); ctx.arc(0, 0, R * 1.14, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(55,200,255,0.35)'; ctx.lineWidth = H * 0.004;
+    ctx.setLineDash([R * 0.16, R * 0.07]); ctx.stroke(); ctx.restore();
+    // cincin dalam berputar berlawanan
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-t * 0.22);
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.88, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(190,90,255,0.4)'; ctx.lineWidth = H * 0.003;
+    ctx.setLineDash([R * 0.05, R * 0.045]); ctx.stroke(); ctx.restore();
+    // busur kemajuan detik berjalan
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + (1 - pecahan) * Math.PI * 2);
+    ctx.strokeStyle = '#37c8ff'; ctx.lineWidth = H * 0.012; ctx.lineCap = 'round';
+    ctx.shadowColor = '#37c8ff'; ctx.shadowBlur = H * 0.03; ctx.stroke(); ctx.shadowBlur = 0;
+    // lingkaran dasar samar
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(120,180,255,0.18)'; ctx.lineWidth = H * 0.012; ctx.stroke();
+    // tanda kecil mengelilingi (skala HUD)
+    for (var k = 0; k < 60; k++) {
+      var sudut = k / 60 * Math.PI * 2;
+      var panjang = (k % 5 === 0) ? R * 0.07 : R * 0.035;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(sudut) * R * 1.24, cy + Math.sin(sudut) * R * 1.24);
+      ctx.lineTo(cx + Math.cos(sudut) * (R * 1.24 + panjang),
+                 cy + Math.sin(sudut) * (R * 1.24 + panjang));
+      ctx.strokeStyle = 'rgba(140,210,255,' + (k % 5 === 0 ? 0.8 : 0.35) + ')';
+      ctx.lineWidth = H * 0.003; ctx.stroke();
+    }
+    // angka besar di tengah
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(denyut, denyut);
+    ctx.font = '800 ' + (R * 1.05) + 'px "Segoe UI", Arial, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = '#37c8ff'; ctx.shadowBlur = H * 0.045;
+    ctx.fillStyle = '#eaf7ff';
+    ctx.fillText(sisa <= 0 ? '0' : String(angka), 0, R * 0.02);
+    ctx.restore();
+    // teks bawah
+    ctx.font = '600 ' + (H * 0.028) + 'px "Segoe UI", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(170,225,255,0.9)';
+    ctx.shadowColor = '#37c8ff'; ctx.shadowBlur = H * 0.012;
+    ctx.fillText('MULAI DALAM', cx, cy + R * 1.40);
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(gambar);
+  }
+  requestAnimationFrame(gambar);
+})();
+</script>
+</body>
+</html>
