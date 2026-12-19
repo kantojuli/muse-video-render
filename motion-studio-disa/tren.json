@@ -1,1 +1,72 @@
-{"catatan":"Daftar tren awal dari sumber publik (bukan data penjualan platform). Perbarui berkala: pekerja/pengelola membaca halaman tren Adobe Stock & Shutterstock publik + pencarian web, lalu menyunting berkas ini. Tombol 'Jadikan batch' memakai ide di bawah apa adanya.","diperbarui":"2026-12-15","sumber":["https://medium.com/@microstockinsights/how-i-used-an-ai-agent-to-build-one-of-adobe-stocks-best-selling-themes-db2c98971a8a","https://ai-earn-lab.blogspot.com/2026/11/best-selling-stock-video-subjects-beginners-2026.html","https://www.stocktag.ai/blog/stock-trends-2026-metadata","https://www.stockphotosecrets.com/stock-agency-insights/what-sells-best-on-shutterstock.html","https://www.videobacks.net/blog/top-5-abstract-video-background-trends-in-2026-elevate-your-projects-with-stunning-visuals.html"],"tren":[{"alasan":"Tema AI agent/network mendominasi hasil unduhan Adobe Stock (sumber 1); teknologi & AI ±29% unduhan 2026 (sumber 2).","ide":"cincin teknologi jaringan AI futuristik neon biru","tema":"Jaringan AI futuristik neon"},{"alasan":"Pembeli mencari klip loop 5-8 dtk untuk iklan sosial, hero web, latar presentasi (sumber 3).","ide":"gradasi warna cair abstrak loop mulus","tema":"Loop latar abstrak pendek 5-8 dtk"},{"alasan":"Gradasi vibrant di garis depan latar abstrak 2026 (sumber 5); latar abstrak/gradasi lembut laris di Shutterstock (sumber 4).","ide":"gradasi bergerak warna cerah abstrak","tema":"Gradasi warna cerah bergerak"},{"alasan":"Estetika retro neon kembali; latar partikel termasuk loop terlaris (sumber 5).","ide":"partikel neon retro ungu melayang","tema":"Partikel neon retro 80-an"},{"alasan":"Adobe Stock meminta konten vertikal; permintaan latar loop format ponsel naik (sumber 2). Catatan: pilih resolusi vertikal di preset.","ide":"partikel emas vertikal untuk media sosial","tema":"Vertikal untuk TikTok/Reels"},{"alasan":"Visualizer audio evergreen untuk kreator musik/podcast (kategori teknologi & media).","ide":"gelombang audio neon untuk podcast musik","tema":"Gelombang audio podcast/musik"},{"alasan":"Countdown evergreen untuk acara, peluncuran, dan promo musiman.","ide":"countdown hud neon untuk promo acara","tema":"Countdown acara/promo"},{"alasan":"Cybersecurity & visualisasi data termasuk tema teknologi teratas (sumber 2).","ide":"hujan kode hijau keamanan siber digital","tema":"Hujan kode keamanan siber"}]}
+{
+ "catatan": "Tren motion microstock diperbarui 19 Des 2026 dari sumber publik tren 2027 + kalender musim 1-2 bulan ke depan. Format ide wajib: flat vector + objek tema spesifik + latar + palet warna + komposisi/copy space + gerakan + landscape background, seamless loop, no text. Adegan harus benar-benar berbeda antar klip (bukan ganti warna saja), maks 3 klip per konsep. Prioritas: musim terdekat (Tahun Baru, Imlek, Ramadan, Valentine), warna Aqua Splash/Frutiger Aero (biru-hijau, gelembung, cair), liquid/aura gradient, elastic typography, playful physics, tekstur/grain analog, versi vertikal 9:16 untuk Reels/TikTok. Hindari gradasi ungu-biru generik + glow berlebihan (dianggap usang 2027).",
+ "diperbarui": "2026-12-19",
+ "sumber": [
+  "https://uppbeat.io/blog/deep-dives/our-2027-creator-predictions-blue-liminal-genres-and-the-human-touch",
+  "https://blog.videobolt.net/post/top-motion-graphics-trends-2027",
+  "https://framecall.com/blog/motion-design-trends-2027",
+  "https://stockidealab.com/blog/stock-photo-trends-2027/"
+ ],
+ "tren": [
+  {
+   "tema": "Tahun Baru 2027 fireworks skyline",
+   "alasan": "Musim terdekat; pembeli promo/acara mencari latar countdown & fireworks Desember-Januari.",
+   "ide": "flat vector gold fireworks bursting over a city skyline silhouette with confetti falling, deep teal and gold palette, sparse composition, wide empty center copy space, gentle slow motion, landscape background, seamless loop, no text"
+  },
+  {
+   "tema": "Imlek lampion & koin emas",
+   "alasan": "Lunar New Year Februari 2027; tema perayaan Asia evergreen untuk greeting/promo.",
+   "ide": "flat vector red lanterns and gold coins over a lunar new year street skyline, deep red and gold palette, sparse composition, wide empty center copy space, gentle slow floating motion, landscape background, seamless loop, no text"
+  },
+  {
+   "tema": "Ramadan masjid & lentera kuningan",
+   "alasan": "Ramadan mulai sekitar Februari 2027; kebutuhan greeting/promo Islami naik 1-2 bulan sebelumnya.",
+   "ide": "flat vector crescent moon and hanging brass lanterns over a mosque dome skyline at dusk, pastel cream and coral palette, centered composition with copy space above, slow floating motion, landscape background, seamless loop, no text"
+  },
+  {
+   "tema": "Valentine hati playful physics",
+   "alasan": "14 Februari; playful physics tren motion 2027, hati memantul terasa hidup bukan generik.",
+   "ide": "flat vector bouncing hearts and envelopes with playful physics over a soft pink backdrop, coral and cream palette, sparse composition, wide empty center copy space, bouncy elastic motion, landscape background, seamless loop, no text"
+  },
+  {
+   "tema": "Aqua Splash / Frutiger Aero gelembung",
+   "alasan": "Warna tahun 2027 Aqua Splash biru-hijau; Frutiger Aero (gelembung, air, kilau) naik tajam, marine terlaris 2026.",
+   "ide": "flat vector glossy bubbles and water droplets over an aqua splash underwater gradient, aqua blue and mint palette, sparse composition, wide empty center copy space, slow rising motion, landscape background, seamless loop, no text"
+  },
+  {
+   "tema": "Liquid / aura gradient cair",
+   "alasan": "Liquid graphics & aura gradients tren 2027 untuk latar abstrak premium; batasi maks 2/minggu agar tidak similar.",
+   "ide": "flat vector liquid aura gradient blobs melting and merging over a soft cream backdrop, aqua and peach palette, centered composition with copy space above, slow fluid motion, landscape background, seamless loop, no text"
+  },
+  {
+   "tema": "Elastic typography promo",
+   "alasan": "Tipografi elastis tren 2027; teks promo melar-memantul untuk sale/launch. Isi teks spesifik, jangan generik.",
+   "ide": "flat vector elastic typography sale letters stretching over a bold sunburst backdrop, coral and navy palette, centered composition, bouncy elastic motion, landscape background, seamless loop"
+  },
+  {
+   "tema": "AI network / cincin teknologi",
+   "alasan": "Tema AI & teknologi tetap kategori unduhan teratas microstock; buat adegan spesifik (EV, 5G, blockchain) bukan cincin polos berulang.",
+   "ide": "flat vector electric car charging plug with glowing rings at a charging station, mint and deep navy palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text"
+  },
+  {
+   "tema": "Waveform podcast/karaoke",
+   "alasan": "Visualizer audio evergreen kreator musik/podcast; variasikan adegan (mikrofon, headphone, panggung).",
+   "ide": "flat vector karaoke microphone with audio waveform bars on a stage, pink and indigo palette, sparse composition, wide empty center copy space, rhythmic bouncing motion, landscape background, seamless loop, no text"
+  },
+  {
+   "tema": "Tekstur analog / grain kertas",
+   "alasan": "Tekstur & sentuhan manusia/analog tren 2027; latar tekstur minim kompetisi, dicari desainer.",
+   "ide": "flat vector crumpled paper texture with soft shadows and film grain, warm cream palette, full frame composition with copy space center, very slow drifting motion, landscape background, seamless loop, no text"
+  },
+  {
+   "tema": "Vertikal 9:16 Reels/TikTok",
+   "alasan": "Permintaan vertikal naik; buat versi 1080x1920 dari tema musim terkuat, kata kunci ugc/social.",
+   "ide": "flat vector gold fireworks over a city skyline in vertical format, deep teal and gold palette, composition with copy space top and bottom, gentle slow motion, portrait background, seamless loop, no text"
+  },
+  {
+   "tema": "Sakura musim semi",
+   "alasan": "Musim semi Maret-April; sakura evergreen greeting/nature, siapkan 2 bulan sebelumnya.",
+   "ide": "flat vector cherry blossom branch with falling petals over a spring garden, pink and sky blue palette, centered composition with copy space above, gentle falling motion, landscape background, seamless loop, no text"
+  }
+ ]
+}
