@@ -1,0 +1,8 @@
+[
+ {"tema":"Promo Akhir Tahun","teks":"PROMO","keluarga":"countdown-hud","warna":"neon","resolusi":"1080p","fps":30,"durasi":10,"seed":11},
+ {"tema":"Latar Presentasi","teks":"","keluarga":"partikel-neon","warna":"ungu","resolusi":"1080p","fps":30,"durasi":12,"seed":22},
+ {"tema":"Intro Musik","teks":"MUSIK","keluarga":"gelombang-audio","warna":"api","resolusi":"1080p","fps":30,"durasi":8,"seed":33},
+ {"tema":"Judul Video","teks":"MOTION STUDIO","keluarga":"teks-kinetik","warna":"emas","resolusi":"1080p","fps":30,"durasi":8,"seed":44},
+ {"tema":"Teknologi Masa Depan","teks":"","keluarga":"cincin-teknologi","warna":"biru","resolusi":"4k","fps":30,"durasi":15,"seed":55},
+ {"tema":"Latar Tenang","teks":"","keluarga":"gradasi-bergerak","warna":"laut","resolusi":"1080p","fps":30,"durasi":15,"seed":66}
+]
