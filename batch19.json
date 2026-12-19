@@ -1,5 +1,15 @@
 [
  {
+  "tema": "flat vector gold fireworks bursting over a city skyline silhouette with confetti falling, deep teal and gold palette, sparse composition, wide empty center copy space, gentle slow motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "kembang-api",
+  "warna": "emas",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 301
+ },
+ {
   "tema": "flat vector red lanterns and gold coins over a lunar new year street skyline, deep red and gold palette, sparse composition, wide empty center copy space, gentle slow floating motion, landscape background, seamless loop, no text",
   "teks": "",
   "keluarga": "lampion-imlek",
@@ -7,7 +17,7 @@
   "resolusi": "1080p",
   "fps": 30,
   "durasi": 8,
-  "seed": 221
+  "seed": 302
  },
  {
   "tema": "flat vector crescent moon and hanging brass lanterns over a mosque dome skyline at dusk, pastel cream and coral palette, centered composition with copy space above, slow floating motion, landscape background, seamless loop, no text",
@@ -17,157 +27,37 @@
   "resolusi": "1080p",
   "fps": 30,
   "durasi": 8,
-  "seed": 222
+  "seed": 303
  },
  {
-  "tema": "flat vector gold fireworks bursting over a city skyline silhouette with confetti falling, deep teal and gold palette, sparse composition, wide empty center copy space, gentle slow motion, landscape background, seamless loop, no text",
+  "tema": "flat vector bouncing hearts and envelopes with playful physics over a soft pink backdrop, coral and cream palette, sparse composition, wide empty center copy space, bouncy elastic motion, landscape background, seamless loop, no text",
   "teks": "",
-  "keluarga": "kembang-api",
-  "warna": "emas",
+  "keluarga": "hati-valentine",
+  "warna": "pink",
   "resolusi": "1080p",
   "fps": 30,
   "durasi": 8,
-  "seed": 223
+  "seed": 304
  },
  {
-  "tema": "flat vector shopping bags and price tags bursting from a promo sunburst, coral and cream palette, centered composition with copy space in middle, energetic pop motion, landscape background, seamless loop, no text",
+  "tema": "flat vector glossy bubbles and water droplets over an aqua splash underwater gradient, aqua blue and mint palette, sparse composition, wide empty center copy space, slow rising motion, landscape background, seamless loop, no text",
   "teks": "",
-  "keluarga": "teks-kinetik",
-  "warna": "coral",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 224
- },
- {
-  "tema": "flat vector open door with soft shapes and plants welcoming entrance, teal and cream palette, sparse composition, wide empty center copy space, gentle slow motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "teks-kinetik",
+  "keluarga": "gelembung",
   "warna": "teal",
   "resolusi": "1080p",
   "fps": 30,
   "durasi": 8,
-  "seed": 225
+  "seed": 305
  },
  {
-  "tema": "flat vector electric car charging plug with glowing rings at a charging station, mint and deep navy palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text",
+  "tema": "flat vector liquid aura gradient blobs melting and merging over a soft cream backdrop, aqua and peach palette, centered composition with copy space above, slow fluid motion, landscape background, seamless loop, no text",
   "teks": "",
-  "keluarga": "cincin-teknologi",
-  "warna": "mint",
+  "keluarga": "gradasi-bergerak",
+  "warna": "pastel",
   "resolusi": "1080p",
   "fps": 30,
   "durasi": 8,
-  "seed": 226
- },
- {
-  "tema": "flat vector cryptocurrency coins connected by blockchain rings and nodes, amber and charcoal palette, sparse composition, wide empty center copy space, slow rotating motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "cincin-teknologi",
-  "warna": "amber",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 227
- },
- {
-  "tema": "flat vector 5g signal tower with radiating rings over a smart city skyline, blue and white palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "cincin-teknologi",
-  "warna": "biru",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 228
- },
- {
-  "tema": "flat vector karaoke microphone with audio waveform bars on a stage, pink and indigo palette, sparse composition, wide empty center copy space, rhythmic bouncing motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "gelombang-audio",
-  "warna": "pink",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 229
- },
- {
-  "tema": "flat vector leaves and sound waves flowing over a calm forest clearing, sage green and cream palette, centered composition with copy space above, gentle slow motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "gelombang-audio",
-  "warna": "hijau",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 230
- },
- {
-  "tema": "flat vector laptop with online course play button and audio visualizer bars, orange and navy palette, sparse composition, wide empty center copy space, rhythmic bouncing motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "gelombang-audio",
-  "warna": "oranye",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 231
- },
- {
-  "tema": "flat vector shield with falling code rain and warning triangles, green and black palette, centered composition with copy space above, fast falling motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "hujan-kode",
-  "warna": "hijau",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 232
- },
- {
-  "tema": "flat vector stock market candlestick chart with falling data rain, blue and cyan palette, sparse composition, wide empty center copy space, fast falling motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "hujan-kode",
-  "warna": "biru",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 233
- },
- {
-  "tema": "flat vector lavender flowers with rising bubbles in a spa scene, lavender and cream palette, centered composition with copy space above, slow rising motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "gelembung",
-  "warna": "ungu",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 234
- },
- {
-  "tema": "flat vector tropical fish and coral reef with rising bubbles, ocean blue and coral palette, sparse composition, wide empty center copy space, slow swimming motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "gelembung",
-  "warna": "laut",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 235
- },
- {
-  "tema": "flat vector product box on a launch stage with countdown rings, neon purple and black palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "countdown-hud",
-  "warna": "neon",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 236
- },
- {
-  "tema": "flat vector hourglass with shopping tags and countdown rings, pink and purple palette, sparse composition, wide empty center copy space, slow pulsing motion, landscape background, seamless loop, no text",
-  "teks": "",
-  "keluarga": "countdown-hud",
-  "warna": "pink",
-  "resolusi": "1080p",
-  "fps": 30,
-  "durasi": 8,
-  "seed": 237
+  "seed": 306
  },
  {
   "tema": "flat vector cherry blossom branch with falling petals over a spring garden, pink and sky blue palette, centered composition with copy space above, gentle falling motion, landscape background, seamless loop, no text",
@@ -177,16 +67,176 @@
   "resolusi": "1080p",
   "fps": 30,
   "durasi": 8,
-  "seed": 238
+  "seed": 307
  },
  {
-  "tema": "flat vector arcade joystick and game controller with neon shapes, neon green and magenta palette, sparse composition, wide empty center copy space, energetic bouncing motion, landscape background, seamless loop, no text",
+  "tema": "flat vector christmas tree with ornaments and falling snow over a winter village, deep green and gold palette, centered composition with copy space above, gentle falling motion, landscape background, seamless loop, no text",
   "teks": "",
-  "keluarga": "teks-kinetik",
+  "keluarga": "pohon-natal",
+  "warna": "hijau",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 308
+ },
+ {
+  "tema": "flat vector jack o lantern pumpkins under a full moon over a spooky hill, orange and indigo palette, sparse composition, wide empty center copy space, slow floating motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "labu-halloween",
+  "warna": "oranye",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 309
+ },
+ {
+  "tema": "flat vector mosque silhouette with minarets under a starry indigo sky and crescent, deep teal and gold palette, sparse composition, wide empty center copy space, gentle slow motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "ramadan-masjid",
+  "warna": "ungu",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 310
+ },
+ {
+  "tema": "flat vector aqua particles and light trails flowing over a deep sea backdrop, aqua and mint palette, sparse composition, wide empty center copy space, slow drifting motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "partikel-neon",
+  "warna": "teal",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 311
+ },
+ {
+  "tema": "flat vector electric car charging plug with glowing rings at a charging station, mint and deep navy palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "cincin-teknologi",
+  "warna": "mint",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 312
+ },
+ {
+  "tema": "flat vector karaoke microphone with audio waveform bars on a stage, pink and indigo palette, sparse composition, wide empty center copy space, rhythmic bouncing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "gelombang-audio",
+  "warna": "pink",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 313
+ },
+ {
+  "tema": "flat vector product box on a launch stage with countdown rings, neon purple and black palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "countdown-hud",
   "warna": "neon",
   "resolusi": "1080p",
   "fps": 30,
   "durasi": 8,
-  "seed": 239
+  "seed": 314
+ },
+ {
+  "tema": "flat vector shield with falling code rain and warning triangles, green and black palette, centered composition with copy space above, fast falling motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "hujan-kode",
+  "warna": "hijau",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 315
+ },
+ {
+  "tema": "flat vector tropical fish and coral reef with rising bubbles, ocean blue and coral palette, sparse composition, wide empty center copy space, slow swimming motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "gelembung",
+  "warna": "laut",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 316
+ },
+ {
+  "tema": "flat vector purple fireworks over a river bridge at night with reflections, indigo and violet palette, sparse composition, wide empty center copy space, gentle slow motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "kembang-api",
+  "warna": "ungu",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 317
+ },
+ {
+  "tema": "flat vector golden dragon dance lanterns over a festival street, red and gold palette, centered composition with copy space above, gentle swaying motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "lampion-imlek",
+  "warna": "emas",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 318
+ },
+ {
+  "tema": "flat vector heart balloons floating over a paris rooftop skyline, red and cream palette, sparse composition, wide empty center copy space, slow rising motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "hati-valentine",
+  "warna": "merah",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 319
+ },
+ {
+  "tema": "flat vector white cherry blossom petals falling over a japanese pagoda, white and soft pink palette, centered composition with copy space above, gentle falling motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "sakura",
+  "warna": "putih",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 320
+ },
+ {
+  "tema": "flat vector gold confetti particles falling over a celebration stage, black and gold palette, sparse composition, wide empty center copy space, slow falling motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "partikel-neon",
+  "warna": "emas",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 321
+ },
+ {
+  "tema": "flat vector 5g signal tower with radiating rings over a smart city skyline, blue and white palette, centered composition with copy space above, slow pulsing motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "cincin-teknologi",
+  "warna": "biru",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 322
+ },
+ {
+  "tema": "flat vector leaves and sound waves flowing over a calm forest clearing, sage green and cream palette, centered composition with copy space above, gentle slow motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "gelombang-audio",
+  "warna": "hijau",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 323
+ },
+ {
+  "tema": "flat vector aqua liquid gradient waves flowing over a deep teal backdrop, aqua splash palette, sparse composition, wide empty center copy space, slow fluid motion, landscape background, seamless loop, no text",
+  "teks": "",
+  "keluarga": "gradasi-bergerak",
+  "warna": "teal",
+  "resolusi": "1080p",
+  "fps": 30,
+  "durasi": 8,
+  "seed": 324
  }
 ]
