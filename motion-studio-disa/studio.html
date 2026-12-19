@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Studio Disa v2</title>
+<link rel="icon" href="/aset/ikon-64.png">
+<style>
+:root{--latar:#070a16;--panel:#0d1226;--panel2:#111836;--garis:#22305e;
+--teks:#e6efff;--redup:#8fa3cc;--cyan:#37c8ff;--ungu:#be5aff;--hijau:#3dff9e;--merah:#ff5a7a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--latar);color:var(--teks);font:14px/1.45 "Segoe UI",system-ui,Arial,sans-serif;
+display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--garis);
+background:linear-gradient(90deg,#0a1030,#120a30)}
+header img{width:34px;height:34px}
+header h1{font-size:18px;margin:0;letter-spacing:.4px}
+header h1 span{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+header .sub{color:var(--redup);font-size:12px}
+main{flex:1;display:grid;grid-template-columns:400px 1fr 340px;gap:10px;padding:10px;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--garis);border-radius:10px;
+display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.panel h2{font-size:13px;margin:0;padding:10px 12px 6px;color:var(--cyan);
+text-transform:uppercase;letter-spacing:1px}
+.baris{display:flex;gap:6px;flex-wrap:wrap;padding:6px 12px;align-items:center}
+button{background:var(--panel2);color:var(--teks);border:1px solid var(--garis);
+border-radius:7px;padding:6px 11px;cursor:pointer;font:inherit;font-size:13px}
+button:hover{border-color:var(--cyan);box-shadow:0 0 8px rgba(55,200,255,.35)}
+button.utama{background:linear-gradient(90deg,#0e5f8a,#5a2a9a);border-color:var(--cyan);font-weight:700}
+button:disabled{opacity:.45;cursor:wait}
+select,input[type=text],input[type=number],textarea{background:#080d20;color:var(--teks);
+border:1px solid var(--garis);border-radius:7px;padding:6px 8px;font:inherit;font-size:13px}
+label{color:var(--redup);font-size:12px}
+/* editor kode + nomor baris */
+#bungkusKode{flex:1;display:flex;min-height:0;margin:0 12px;border:1px solid var(--garis);
+border-radius:8px;overflow:hidden;background:#05081a}
+#nomorBaris{padding:10px 6px;text-align:right;color:#44598f;font:12px/1.5 Consolas,monospace;
+overflow:hidden;user-select:none;min-width:38px;background:#080d20}
+#kode{flex:1;border:0;border-radius:0;resize:none;outline:none;padding:10px;
+font:12px/1.5 Consolas,"Courier New",monospace;white-space:pre;overflow:auto}
+/* pratinjau */
+#bungkusPratinjau{flex:1;display:flex;align-items:center;justify-content:center;
+background:repeating-conic-gradient(#0a0f24 0 25%,#0d1330 0 50%) 0 0/24px 24px;
+margin:0 12px;border:1px solid var(--garis);border-radius:8px;min-height:0}
+#pratinjau{border:0;background:#000;box-shadow:0 0 24px rgba(55,200,255,.25)}
+#infoRender{padding:6px 12px;color:var(--redup);font-size:12.5px}
+#infoRender b{color:var(--teks)}
+input[type=range]{flex:1;accent-color:var(--cyan)}
+#log{margin:0 12px 10px;background:#05081a;border:1px solid var(--garis);border-radius:8px;
+padding:8px 10px;height:110px;overflow:auto;font:11.5px/1.55 Consolas,monospace;color:#9fd8ff;
+white-space:pre-wrap}
+.stat{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 12px 8px}
+.stat div{background:var(--panel2);border:1px solid var(--garis);border-radius:8px;padding:6px 8px}
+.stat small{display:block;color:var(--redup);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px}
+.stat b{font-size:14px}
+#bilahProgres{height:8px;background:#080d20;border-radius:5px;margin:0 12px 8px;overflow:hidden}
+#isiProgres{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--ungu));
+box-shadow:0 0 10px var(--cyan);transition:width .3s}
+/* metadata */
+.meta{padding:2px 12px;overflow:auto}
+.meta label{display:block;margin:9px 0 3px}
+.meta input,.meta textarea,.meta select{width:100%}
+.meta textarea{resize:vertical}
+.hitung{float:right;color:var(--redup);font-size:11.5px}
+#hasilValidasi{margin:8px 12px;padding:8px 10px;border-radius:8px;font-size:12.5px;display:none}
+#hasilValidasi.ok{display:block;background:rgba(61,255,158,.12);border:1px solid var(--hijau)}
+#hasilValidasi.masalah{display:block;background:rgba(255,90,122,.12);border:1px solid var(--merah)}
+footer{padding:6px 14px;color:var(--redup);font-size:12px;border-top:1px solid var(--garis);
+display:flex;justify-content:space-between}
+@media(max-width:1200px){main{grid-template-columns:1fr;overflow:auto}}
+</style>
+</head>
+<body>
+<header>
+  <img src="/aset/ikon-64.png" alt="Ikon Motion Studio Disa">
+  <div><h1>Motion Studio <span>Disa</span> v2</h1>
+  <div class="sub">Generator video motion dari kode animasi HTML — render s.d. 4K 60 fps + metadata microstock</div></div>
+</header>
+<main>
+  <!-- KIRI: kode animasi -->
+  <section class="panel">
+    <h2>Kode animasi</h2>
+    <div class="baris">
+      <button id="btnContoh">Muat contoh</button>
+      <button id="btnBuka">Buka file…</button>
+      <input type="file" id="berkasKode" accept=".html,.htm" hidden>
+      <button id="btnKosong">Kosongkan</button>
+      <button id="btnTerapkan" class="utama">Terapkan ke pratinjau</button>
+    </div>
+    <div id="bungkusKode">
+      <div id="nomorBaris">1</div>
+      <textarea id="kode" spellcheck="false" placeholder="Tempel kode HTML animasi lengkap di sini…"></textarea>
+    </div>
+    <div class="baris" style="padding-bottom:12px">
+      <button id="btnSimpanHtml">Simpan HTML</button>
+      <button id="btnPng">Simpan PNG</button>
+      <button id="btnJpg">Simpan JPG</button>
+    </div>
+  </section>
+
+  <!-- TENGAH: pratinjau + render -->
+  <section class="panel">
+    <h2>Pratinjau</h2>
+    <div id="bungkusPratinjau"><iframe id="pratinjau" title="Pratinjau animasi"></iframe></div>
+    <div id="infoRender">—</div>
+    <div class="baris">
+      <button id="btnJeda">Jeda</button>
+      <label for="cekRender">Cek render</label>
+      <input type="range" id="cekRender" min="0" max="8" step="0.01" value="0">
+      <span id="labelWaktu">0.0 dtk</span>
+    </div>
+    <div class="baris">
+      <label>Resolusi
+        <select id="resolusi">
+          <option value="1280x720">720p · 1280×720</option>
+          <option value="1920x1080" selected>1080p · 1920×1080</option>
+          <option value="2560x1440">1440p · 2560×1440</option>
+          <option value="3840x2160">4K UHD · 3840×2160</option>
+          <option value="1080x1920">Vertikal · 1080×1920</option>
+        </select></label>
+      <label>FPS
+        <select id="fps"><option>30</option><option selected>60</option></select></label>
+      <label>Durasi (dtk)
+        <input type="number" id="durasi" value="8" min="1" max="120" step="0.5" style="width:70px"></label>
+      <label>Latar
+        <select id="latar">
+          <option value="#000000" selected>Hitam</option>
+          <option value="#ffffff">Putih</option>
+          <option value="#00ff00">Hijau (chroma)</option>
+          <option value="#0000ff">Biru (chroma)</option>
+        </select></label>
+      <button id="btnRender" class="utama">▶ Mulai render</button>
+    </div>
+    <div id="bilahProgres"><div id="isiProgres"></div></div>
+    <div class="stat">
+      <div><small>Status</small><b id="stKeadaan">Siap</b></div>
+      <div><small>Frame</small><b id="stFrame">0/0</b></div>
+      <div><small>Kecepatan</small><b id="stKecepatan">—</b></div>
+      <div><small>Sisa waktu</small><b id="stSisa">—</b></div>
+      <div><small>Estimasi ukuran</small><b id="stUkuran">—</b></div>
+    </div>
+    <div id="log">Log proses render akan muncul di sini.</div>
+  </section>
+
+  <!-- KANAN: metadata microstock -->
+  <section class="panel">
+    <h2>Metadata microstock</h2>
+    <div class="meta">
+      <label>Nama berkas dasar</label>
+      <input type="text" id="metaNama">
+      <label>Judul <span class="hitung" id="hitungJudul">0 kata</span></label>
+      <textarea id="metaJudul" rows="2"></textarea>
+      <label>Deskripsi</label>
+      <textarea id="metaDeskripsi" rows="4"></textarea>
+      <label>Keyword <span class="hitung" id="hitungKeyword">0/45</span></label>
+      <textarea id="metaKeyword" rows="6" placeholder="pisahkan dengan koma"></textarea>
+      <label>Kategori</label>
+      <select id="metaKategori">
+        <option>Motion Graphics</option><option>Backgrounds</option>
+        <option>Technology</option><option>Abstract</option><option>Music</option>
+        <option>Nature</option><option>Business</option><option>Holiday</option>
+      </select>
+    </div>
+    <div id="hasilValidasi"></div>
+    <div class="baris" style="padding-bottom:12px">
+      <button id="btnSalinJudul">Salin judul</button>
+      <button id="btnSalinKeyword">Salin 45 keyword</button>
+      <button id="btnMetadata">Buat ulang metadata otomatis</button>
+      <button id="btnValidasi" class="utama">Validasi</button>
+    </div>
+  </section>
+</main>
+<footer><span>Motion Studio Disa v2 — render lokal, tanpa langganan</span>
+<span id="infoMesin"></span></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const kode = $('kode'), pratinjau = $('pratinjau');
+let jeda = false, waktuMulai = performance.now(), waktuJeda = 0, geserAktif = false;
+
+function pengaturan(){
+  const [lebar, tinggi] = $('resolusi').value.split('x').map(Number);
+  return {lebar, tinggi, fps: +$('fps').value, durasi: +$('durasi').value,
+          latar: $('latar').value};
+}
+function perbaruiInfo(){
+  const p = pengaturan();
+  $('infoRender').innerHTML =
+    `<b>${p.lebar}×${p.tinggi}</b> · <b>${p.durasi.toFixed(1)} dtk</b> · <b>${p.fps} fps</b>` +
+    ` · total ${Math.round(p.durasi * p.fps)} frame`;
+  $('cekRender').max = p.durasi;
+  // skala pratinjau agar muat
+  const bungkus = $('bungkusPratinjau');
+  const skala = Math.min((bungkus.clientWidth - 16) / p.lebar,
+                         (bungkus.clientHeight - 16) / p.tinggi, 1);
+  pratinjau.style.width = (p.lebar * skala) + 'px';
+  pratinjau.style.height = (p.tinggi * skala) + 'px';
+}
+function terapkan(){
+  pratinjau.srcdoc = kode.value;
+  waktuMulai = performance.now(); waktuJeda = 0; jeda = false;
+  $('btnJeda').textContent = 'Jeda';
+  perbaruiInfo();
+}
+function nomorBaris(){
+  const n = kode.value.split('\n').length;
+  $('nomorBaris').textContent = Array.from({length: n}, (_, i) => i + 1).join('\n');
+  $('nomorBaris').scrollTop = kode.scrollTop;
+}
+kode.addEventListener('input', nomorBaris);
+kode.addEventListener('scroll', () => $('nomorBaris').scrollTop = kode.scrollTop);
+kode.addEventListener('keydown', e => {
+  if (e.key === 'Tab') { e.preventDefault();
+    document.execCommand('insertText', false, '  '); }
+});
+
+$('btnContoh').onclick = async () => {
+  kode.value = await (await fetch('/contoh.html')).text();
+  nomorBaris(); terapkan(); buatMetadata();
+};
+$('btnBuka').onclick = () => $('berkasKode').click();
+$('berkasKode').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  kode.value = await f.text(); nomorBaris(); terapkan(); buatMetadata();
+};
+$('btnKosong').onclick = () => { kode.value = ''; nomorBaris(); terapkan(); };
+$('btnTerapkan').onclick = terapkan;
+['resolusi','fps','durasi','latar'].forEach(id => $(id).onchange = perbaruiInfo);
+window.addEventListener('resize', perbaruiInfo);
+
+$('btnJeda').onclick = () => {
+  const win = pratinjau.contentWindow;
+  if (!jeda) { // jeda: bekukan animasi CSS + catat waktu
+    waktuJeda = (performance.now() - waktuMulai) / 1000;
+    try { win.document.getAnimations().forEach(a => a.pause()); } catch(e){}
+    jeda = true; $('btnJeda').textContent = 'Lanjut';
+  } else {
+    waktuMulai = performance.now() - waktuJeda * 1000;
+    try { win.document.getAnimations().forEach(a => a.play()); } catch(e){}
+    jeda = false; $('btnJeda').textContent = 'Jeda';
+  }
+};
+// slider Cek render: lompat ke waktu tertentu dengan memuat ulang + jam virtual mini
+$('cekRender').addEventListener('input', e => {
+  geserAktif = true;
+  const t = +e.target.value;
+  $('labelWaktu').textContent = t.toFixed(1) + ' dtk';
+  const suntik = `<script>(function(){var kini=${t * 1000},antre=[];
+    try{Object.defineProperty(performance,'now',{value:()=>kini})}catch(e){}
+    window.requestAnimationFrame=cb=>{antre.push(cb);return antre.length};
+    window.addEventListener('load',()=>{antre.splice(0).forEach(cb=>{try{cb(kini)}catch(e){}});
+      document.getAnimations().forEach(a=>{a.pause();a.currentTime=kini});});})();<\/script>`;
+  pratinjau.srcdoc = kode.value.replace(/<head[^>]*>/i, m => m + suntik);
+  jeda = true; $('btnJeda').textContent = 'Lanjut'; waktuJeda = t;
+});
+setInterval(() => { // label waktu berjalan
+  if (jeda || geserAktif) return;
+  const t = ((performance.now() - waktuMulai) / 1000) % pengaturan().durasi;
+  $('labelWaktu').textContent = t.toFixed(1) + ' dtk';
+  $('cekRender').value = t;
+}, 100);
+
+// ---- simpan berkas ----
+function unduh(blob, nama){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = nama; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$('btnSimpanHtml').onclick = () =>
+  unduh(new Blob([kode.value], {type: 'text/html'}),
+        ($('metaNama').value || 'animasi') + '.html');
+async function simpanGambar(format){
+  const p = pengaturan();
+  const t = jeda ? waktuJeda : ((performance.now() - waktuMulai) / 1000) % p.durasi;
+  const r = await fetch('/api/frame', {method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({html: kode.value, lebar: p.lebar, tinggi: p.tinggi,
+                          t_ms: t * 1000, format, latar: p.latar})});
+  if (!r.ok) { alert('Gagal menangkap frame: ' + (await r.json()).galat); return; }
+  unduh(await r.blob(), ($('metaNama').value || 'frame') + '.' + format);
+}
+$('btnPng').onclick = () => simpanGambar('png');
+$('btnJpg').onclick = () => simpanGambar('jpg');
+
+// ---- metadata ----
+function daftarKeyword(){
+  return $('metaKeyword').value.split(',').map(s => s.trim()).filter(Boolean);
+}
+function hitungMeta(){
+  const kata = $('metaJudul').value.trim().split(/\s+/).filter(Boolean).length;
+  $('hitungJudul').textContent = kata + ' kata';
+  $('hitungKeyword').textContent = daftarKeyword().length + '/45';
+}
+['metaJudul','metaKeyword'].forEach(id => $(id).addEventListener('input', hitungMeta));
+async function buatMetadata(){
+  const r = await fetch('/api/metadata', {method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({html: kode.value})});
+  const {metadata} = await r.json();
+  $('metaNama').value = metadata.filename_base;
+  $('metaJudul').value = metadata.title;
+  $('metaDeskripsi').value = metadata.description;
+  $('metaKeyword').value = metadata.keywords.join(', ');
+  const kat = $('metaKategori');
+  if (![...kat.options].some(o => o.value === metadata.category))
+    kat.add(new Option(metadata.category));
+  kat.value = metadata.category;
+  hitungMeta();
+}
+$('btnMetadata').onclick = buatMetadata;
+$('btnSalinJudul').onclick = async () => {
+  await navigator.clipboard.writeText($('metaJudul').value);
+  $('btnSalinJudul').textContent = 'Judul tersalin ✓';
+  setTimeout(() => $('btnSalinJudul').textContent = 'Salin judul', 1500);
+};
+$('btnSalinKeyword').onclick = async () => {
+  await navigator.clipboard.writeText(daftarKeyword().slice(0, 45).join(', '));
+  $('btnSalinKeyword').textContent = 'Keyword tersalin ✓';
+  setTimeout(() => $('btnSalinKeyword').textContent = 'Salin 45 keyword', 1500);
+};
+$('btnValidasi').onclick = async () => {
+  const r = await fetch('/api/validasi', {method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({title: $('metaJudul').value,
+      description: $('metaDeskripsi').value, keywords: daftarKeyword(),
+      category: $('metaKategori').value})});
+  const {masalah} = await r.json();
+  const kotak = $('hasilValidasi');
+  kotak.className = masalah.length ? 'masalah' : 'ok';
+  kotak.innerHTML = masalah.length
+    ? '<b>Perlu diperbaiki:</b><br>' + masalah.map(m => '• ' + m).join('<br>')
+    : '<b>Metadata valid</b> — siap dipakai untuk microstock.';
+};
+
+// ---- render ----
+let pantau = null;
+$('btnRender').onclick = async () => {
+  const p = pengaturan();
+  const r = await fetch('/api/render', {method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({html: kode.value, ...p,
+                          nama_dasar: $('metaNama').value || 'animasi'})});
+  if (!r.ok) { alert((await r.json()).galat); return; }
+  $('btnRender').disabled = true;
+  pantau = setInterval(perbaruiStatus, 700);
+};
+async function perbaruiStatus(){
+  const s = await (await fetch('/api/status')).json();
+  $('stKeadaan').textContent = s.keadaan;
+  $('stFrame').textContent = s.frame + '/' + s.total;
+  $('stKecepatan').textContent = s.fps_render ? s.fps_render + ' frame/dtk' : '—';
+  $('stSisa').textContent = s.sisa_detik == null ? '—'
+    : s.sisa_detik >= 60 ? Math.floor(s.sisa_detik / 60) + ' mnt ' + (s.sisa_detik % 60) + ' dtk'
+    : s.sisa_detik + ' dtk';
+  $('stUkuran').textContent = s.estimasi_mb ? '±' + s.estimasi_mb + ' MB' : '—';
+  $('isiProgres').style.width = (s.total ? s.frame / s.total * 100 : 0) + '%';
+  $('log').textContent = s.log.join('\n') || 'Log proses render akan muncul di sini.';
+  $('log').scrollTop = $('log').scrollHeight;
+  if (s.keadaan !== 'Render') {
+    clearInterval(pantau); $('btnRender').disabled = false;
+    if (s.berkas) {
+      const a = document.createElement('a');
+      a.href = '/keluaran/' + s.berkas; a.download = s.berkas; a.click();
+    }
+    if (s.galat) alert('Render gagal: ' + s.galat);
+  }
+}
+fetch('/api/info').then(r => r.json()).then(i => {
+  $('infoMesin').textContent =
+    'Browser render: ' + (i.browser ? 'siap' : 'TIDAK ADA — pasang Chrome') +
+    ' · ffmpeg: ' + (i.ffmpeg ? 'siap' : 'TIDAK ADA');
+});
+$('btnContoh').click(); // mulai dengan contoh
+</script>
+</body>
+</html>
