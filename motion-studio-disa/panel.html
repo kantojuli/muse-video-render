@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Panel Studio — Motion Studio Disa</title>
+<link rel="icon" href="/aset/ikon-64.png">
+<style>
+body{margin:0;background:#05060f;color:#e8ecff;font-family:Arial,sans-serif;padding:20px}
+h1{color:#00e5ff;text-shadow:0 0 18px #00e5ff88} h2{color:#ff2fb3}
+.kartu{background:#0d1024;border:1px solid #26306b;border-radius:12px;padding:14px;margin:12px 0}
+button{background:#123;border:1px solid #00e5ff;color:#bffcff;border-radius:8px;
+ padding:8px 14px;cursor:pointer} button:hover{background:#0a2a3a}
+input,select{background:#0a0d20;color:#fff;border:1px solid #26306b;border-radius:6px;padding:7px}
+li{margin:4px 0} a{color:#00ffa3} .kecil{color:#9aa7d8;font-size:13px}
+img.thumb{width:160px;border-radius:8px;vertical-align:middle;margin-right:10px}
+</style></head><body>
+<h1>Panel Studio Antrean</h1>
+<p class="kecil">Batch generator + pekerja paralel (konsep Studio Jeane).
+Hasil di <b>selesai/</b> sudah lulus gerbang standar microstock.</p>
+<div class="kartu"><h2>Buat motion dari ide</h2>
+ <p class="kecil">Ketik ide bebas — satu baris satu ide untuk batch besar.
+ Sistem memilih keluarga animasi, warna, teks, dan metadata microstock
+ otomatis. Preset produksi tercepat: 1080p30, 8 detik, loop mulus.</p>
+ <textarea id="ide" rows="4" style="width:96%;background:#0a0d20;color:#fff;
+  border:1px solid #26306b;border-radius:8px;padding:8px"
+  placeholder="latar partikel emas untuk Ramadan&#10;jaringan AI futuristik neon&#10;promo &quot;SALE 50%&quot; teks besar"></textarea><br>
+ <select id="preset-res"><option>720p</option><option selected>1080p</option>
+  <option>4k</option><option>vertikal</option></select>
+ <select id="preset-fps"><option>25</option><option selected>30</option><option>60</option></select>
+ <input id="preset-durasi" type="number" value="8" min="5" max="60" style="width:64px"> dtk
+ <button onclick="kirimIde()">Jadikan batch &amp; antre</button>
+ <span id="pesan-ide" class="kecil"></span>
+</div>
+<div class="kartu"><h2>Tren microstock</h2><div id="tren">memuat…</div></div>
+<div class="kartu"><h2>Tambah batch dari tema (manual)</h2>
+ <input id="tema" placeholder="Tema / teks" size="28">
+ <select id="keluarga">
+  <option>countdown-hud</option><option selected>partikel-neon</option>
+  <option>gelombang-audio</option><option>teks-kinetik</option>
+  <option>cincin-teknologi</option><option>hujan-kode</option>
+  <option>gelembung</option><option>gradasi-bergerak</option></select>
+ <select id="warna"><option>neon</option><option>emas</option><option>laut</option>
+  <option>api</option><option>ungu</option><option>hijau</option>
+  <option>merah</option><option>biru</option></select>
+ <select id="resolusi"><option>720p</option><option selected>1080p</option><option>4k</option></select>
+ <select id="fps"><option>25</option><option selected>30</option><option>60</option></select>
+ <input id="durasi" type="number" value="10" min="5" max="60" style="width:64px"> dtk
+ <input id="jumlah" type="number" value="3" min="1" max="50" style="width:56px"> variasi
+ <button onclick="tambah()">Tambah ke antrean</button>
+ <span id="pesan" class="kecil"></span>
+ <p class="kecil">Pekerja dijalankan terpisah: <code>python3 studio.py pekerja 3</code>
+ (atau pekerja.py di mesin lain dengan folder antrean yang sama).</p>
+</div>
+<div class="kartu"><h2>Status antrean</h2><div id="status">memuat…</div></div>
+<div class="kartu"><h2>Hasil selesai (lulus standar microstock)</h2><div id="selesai"></div></div>
+<script>
+async function segarkan(){
+ const d=await (await fetch('/api/antrean?kode='+encodeURIComponent(KODE))).json();
+ const r=d.ringkasan;
+ document.getElementById('status').innerHTML=
+  `Masuk: <b>${r.masuk}</b> · Sedang dikerjakan: <b>${r.kerja}</b> · `+
+  `Selesai MP4: <b>${r.selesai_mp4}</b> (lulus standar: <b>${r.lulus_standar}</b>) · `+
+  `Gagal: <b>${r.gagal}</b>`+
+  (r.csv?` · <a href="/selesai/metadata-massal.csv?kode=${KODE}">metadata-massal.csv</a>`:'')+
+  '<ul>'+d.status.kerja.map(n=>`<li>⚙ ${n}</li>`).join('')+
+  d.status.masuk.map(n=>`<li>⏳ ${n}</li>`).join('')+
+  d.status.gagal.map(n=>`<li>✖ ${n}</li>`).join('')+'</ul>';
+ const mp4=d.status.selesai.filter(n=>n.endsWith('.mp4'));
+ document.getElementById('selesai').innerHTML=mp4.length?'<ul>'+mp4.map(n=>{
+   const dasar=n.replace(/-\d+x\d+-\d+fps\.mp4$/,'');
+   return `<li><img class="thumb" src="/selesai/${dasar}.png?kode=${KODE}" onerror="this.remove()">`+
+    `<a href="/selesai/${n}?kode=${KODE}">${n}</a> · <a href="/selesai/${dasar}.txt?kode=${KODE}">metadata</a></li>`;
+  }).join('')+'</ul>':'<span class="kecil">belum ada</span>';
+}
+async function tambah(){
+ const jumlah=+document.getElementById('jumlah').value;
+ const batch=[];
+ for(let i=0;i<jumlah;i++)batch.push({
+  tema:document.getElementById('tema').value||'Motion',
+  teks:document.getElementById('tema').value,
+  keluarga:document.getElementById('keluarga').value,
+  warna:document.getElementById('warna').value,
+  resolusi:document.getElementById('resolusi').value,
+  fps:+document.getElementById('fps').value,
+  durasi:+document.getElementById('durasi').value,
+  seed:1000+i*77, kecepatan:0.8+i*0.2, loop:true});
+ const r=await (await fetch('/api/tambah-batch?kode='+encodeURIComponent(KODE)',{method:'POST',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({batch})})).json();
+ document.getElementById('pesan').textContent=r.masuk?r.masuk.length+' pekerjaan masuk antrean':'gagal';
+ segarkan();
+}
+const KODE=new URLSearchParams(location.search).get('kode')||'';
+async function kirimIde(teks){
+ const ide=teks||document.getElementById('ide').value;
+ const r=await (await fetch('/api/ide?kode='+encodeURIComponent(KODE),{method:'POST',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({ide,
+   preset:{resolusi:document.getElementById('preset-res').value,
+           fps:+document.getElementById('preset-fps').value,
+           durasi:+document.getElementById('preset-durasi').value}})})).json();
+ document.getElementById('pesan-ide').textContent=
+  r.masuk?r.masuk.length+' pekerjaan masuk antrean render':'gagal: '+(r.galat||'');
+ segarkan();
+}
+async function muatTren(){
+ const d=await (await fetch('/api/tren?kode='+encodeURIComponent(KODE))).json();
+ document.getElementById('tren').innerHTML=
+  '<p class="kecil">Diperbarui '+d.diperbarui+'. '+d.catatan+'</p><ul>'+
+  d.tren.map(t=>`<li><b>${t.tema}</b> — <span class="kecil">${t.alasan}</span>
+   <button onclick="kirimIde('${t.ide.replace(/'/g,"")}')">Jadikan batch</button></li>`).join('')+
+  '</ul><p class="kecil">Sumber: '+d.sumber.map(u=>`<a href="${u}">${new URL(u).hostname}</a>`).join(' · ')+'</p>';
+}
+muatTren();segarkan();setInterval(segarkan,5000);
+</script></body></html>
